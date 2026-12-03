@@ -64,9 +64,9 @@ app.add_middleware(
         "https://intelli-desk-roan.vercel.app",
     ],
     allow_origin_regex=(
-        r"^https://intelli-desk-[a-z0-9]+-"
-        r"gurleens-projects-6985d1b2\.vercel\.app$"
-    ),
+    r"^https://intelli-desk-[a-z0-9-]+-"
+    r"gurleens-projects-6985d1b2\.vercel\.app$"
+),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
