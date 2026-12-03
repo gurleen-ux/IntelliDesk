@@ -1,13 +1,8 @@
 import axios from 'axios';
 
 const getBaseUrl = () => {
-  if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
-  }
-  if (typeof window !== 'undefined' && window.location) {
-    return `${window.location.protocol}//${window.location.hostname}:8000/api/v1`;
-  }
-  return 'http://localhost:8000/api/v1';
+  return import.meta.env.VITEAPIURL?.trim() ||
+    'https://intellidesk-backend-v87v.onrender.com/api/v1';
 };
 
 const api = axios.create({
