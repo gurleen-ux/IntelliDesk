@@ -1,12 +1,12 @@
+
 import axios from 'axios';
 
-const getBaseUrl = () => {
-  return import.meta.env.VITEAPIURL?.trim() ||
-    'https://intellidesk-backend-v87v.onrender.com/api/v1';
-};
+const API_URL =
+  import.meta.env.VITEAPIURL?.trim() ||
+  'https://intellidesk-backend-v87v.onrender.com/api/v1';
 
 const api = axios.create({
-  baseURL: getBaseUrl(),
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -16,9 +16,11 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('intellidesk_token');
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
     return config;
   },
   (error) => Promise.reject(error)
@@ -30,6 +32,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       console.warn('Unauthorized request, session may have expired.');
     }
+
     return Promise.reject(error);
   }
 );
